@@ -77,9 +77,10 @@ git clone https://github.com/flowith-ai/OpenShanshui.git && cd OpenShanshui    #
 # 1. 在浏览器里飞一遍（不用装任何东西）
 python3 -m http.server 8000       # 然后打开 http://localhost:8000/examples/web/
 
-# 2. 渲染影片（PATH 里有 Blender 5.3；Python 3 装好 numpy、opencv-python、pillow；ffmpeg）
+# 2. 渲染影片（zsh；PATH 里有 Blender 5.3；Python 3 装好 numpy、opencv-python、pillow；ffmpeg）
 ./render.sh 960 24 METAL          # 预览：Apple M4 Pro 上约 1 秒一帧
-./render.sh 2560 64 OPTIX         # 正式版：RTX PRO 6000 或 M4 Pro 上约 3–4 秒一帧
+./render.sh 2560 64 OPTIX         # 正式版分辨率：适用支持 OptiX 的 NVIDIA GPU
+# Apple 芯片请改用 ./render.sh 2560 64 METAL。
 
 # 3. 渲一帧，或者把世界导出成 JSON
 VER=A blender -b -P flight.py -- peaks frames 960 24 300 METAL
@@ -88,7 +89,8 @@ VER=A blender -b -P tools/export_layout.py -- layout.json
 
 macOS 上 `blender` 是 `/Applications/Blender.app/Contents/MacOS/Blender`。`render.sh` 的参数是
 `[宽度] [采样数] [METAL|OPTIX|CUDA|CPU] [起始帧] [结束帧]`，输出 `frames/`、`out/film.mp4` 和 `out/film-endcard.mp4`；
-中断后再跑会接着渲。片尾卡用 macOS 的苹方字体，其他系统把 `FONT` 设成你有权使用的 `.ttf` 或 `.ttc`。
+中断后可用同一条命令继续。自定义帧范围只限制 Blender 渲染，合成仍需要完整的帧序列（第 3–623 帧）。
+如果只想渲一帧、不合成影片，请用上面的 Blender 命令。片尾卡用 macOS 的苹方字体，其他系统把 `FONT` 设成你有权使用的 `.ttf` 或 `.ttc`。
 
 ## 改成你自己的
 

@@ -84,9 +84,10 @@ git clone https://github.com/flowith-ai/OpenShanshui.git && cd OpenShanshui    #
 # 1. Fly through the world in your browser (no install)
 python3 -m http.server 8000       # then open http://localhost:8000/examples/web/
 
-# 2. Render the film (Blender 5.3 on PATH; Python 3 with numpy, opencv-python, pillow; ffmpeg)
+# 2. Render the film (zsh; Blender 5.3 on PATH; Python 3 with numpy, opencv-python, pillow; ffmpeg)
 ./render.sh 960 24 METAL          # a preview: about 1 s a frame on an Apple M4 Pro
-./render.sh 2560 64 OPTIX         # the release: about 3–4 s a frame on an RTX PRO 6000 or an M4 Pro
+./render.sh 2560 64 OPTIX         # release resolution on a supported NVIDIA GPU
+# On Apple silicon, use ./render.sh 2560 64 METAL instead.
 
 # 3. One frame, or the world as JSON
 VER=A blender -b -P flight.py -- peaks frames 960 24 300 METAL
@@ -95,8 +96,10 @@ VER=A blender -b -P tools/export_layout.py -- layout.json
 
 On macOS, `blender` is `/Applications/Blender.app/Contents/MacOS/Blender`. `render.sh` takes
 `[width] [samples] [METAL|OPTIX|CUDA|CPU] [first frame] [last frame]` and writes `frames/`, `out/film.mp4` and
-`out/film-endcard.mp4`; a stopped render picks up where it left off. The end card uses macOS's PingFang; elsewhere set
-`FONT` to any `.ttf` or `.ttc` you may use.
+`out/film-endcard.mp4`. Rerun the same command to resume an interrupted render. A custom frame range only limits
+the Blender step; the compositor still needs the complete frame sequence (3–623). To render
+just one frame without assembling the film, use the direct Blender command above. The end card uses macOS's
+PingFang; elsewhere set `FONT` to any `.ttf` or `.ttc` you may use.
 
 ## Make your own
 
